@@ -7,7 +7,7 @@ const CONFIG = {
 
   // Fecha y hora de la fiesta (hora de Ecuador, UTC-5)
   fechaISO: '2026-12-27T11:30:00-05:00',
-  duracionHoras: 5, // solo para el recordatorio de calendario
+  fechaFinISO: '2026-12-27T16:30:00-05:00', // finaliza a las 4:30 p. m.
 
   // Música: si existe este archivo se usa; si no, suena una melodía de selva
   // generada por el navegador (sin derechos de autor).
@@ -61,7 +61,7 @@ const CONFIG = {
     const msg = $('cd-message');
 
     if (diff <= 0) {
-      const finished = now > target + CONFIG.duracionHoras * 3600 * 1000;
+      const finished = now > new Date(CONFIG.fechaFinISO).getTime();
       ['days', 'hours', 'mins', 'secs'].forEach((k) => ($('cd-' + k).textContent = '00'));
       msg.textContent = finished
         ? '¡Gracias por celebrar con nosotros! 💛'
@@ -90,7 +90,7 @@ const CONFIG = {
   /* ---------- Calendario (.ics) ---------- */
   $('btn-calendario').addEventListener('click', () => {
     const fmt = (t) => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-    const end = target + CONFIG.duracionHoras * 3600 * 1000;
+    const end = new Date(CONFIG.fechaFinISO).getTime();
     const ics = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
@@ -212,15 +212,23 @@ const CONFIG = {
     const ninos = parseInt(form.ninos.value, 10);
     const extra = form.mensaje.value.trim();
 
-    let texto = '¡Hola! Soy ' + nombre + '. ';
+    let texto;
     if (asiste) {
-      texto += 'Confirmo nuestra asistencia al primer añito de ' + CONFIG.nombre + ' 🎉\n\n';
-      texto += '🧑 Adultos: ' + adultos + '\n';
-      texto += '👶 Bebés o niños: ' + ninos;
+      texto = '¡Hola, Victoria! 😊💚\n\n';
+      texto += 'Soy ' + nombre + '.\n\n';
+      texto += '🎂 ¡Confirmo nuestra asistencia al primer añito de ' + CONFIG.nombre + '! 🦁🎈\n\n';
+      texto += '👨‍👩‍👧 Adultos: ' + adultos + '\n';
+      texto += '👶 Bebés o niños: ' + ninos + '\n\n';
+      texto += '💌 ¡Estamos muy felices de acompañarlos en este día tan especial!\n\n';
+      texto += '¡Nos vemos pronto! 🎉🥳';
     } else {
-      texto += 'Lamentablemente no podré asistir al primer añito de ' + CONFIG.nombre + ', pero les mando un abrazo enorme 💌';
+      texto = '¡Hola, Victoria! 😊💚\n\n';
+      texto += 'Soy ' + nombre + '.\n\n';
+      texto += '💌 Muchas gracias por la invitación al primer añito de Masaki.\n\n';
+      texto += 'Lamentablemente, esta vez no podremos acompañarlos, pero le enviamos a Masaki un abrazo enorme y nuestros mejores deseos en su primer cumpleaños. 🦁🎂💛\n\n';
+      texto += '¡Esperamos celebrar juntos muy pronto! 🌷';
     }
-    if (extra) texto += '\n\n' + extra;
+    if (extra) texto += '\n\n💬 Mensaje adicional: ' + extra;
 
     window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
   });
@@ -339,7 +347,9 @@ const CONFIG = {
             mode = 'file';
           } catch (e) {
             fileAudio = null;
-            mode = 'synth';
+            mode = null;
+            hint.textContent = 'Toca el botón 🎵 para escuchar la música de la fiesta';
+            return;
           }
         } else {
           mode = 'synth';
@@ -358,6 +368,15 @@ const CONFIG = {
     }
 
     btn.addEventListener('click', () => { playing ? stop() : start(); });
+
+    // Intento de reproducción automática. Los navegadores pueden exigir
+    // una interacción del usuario; en ese caso queda disponible el botón.
+    window.addEventListener('load', () => {
+      start().catch(() => {
+        hint.textContent = 'Toca el botón 🎵 para activar la música';
+        hint.classList.remove('hide');
+      });
+    }, { once: true });
 
     // Pausa al cambiar de pestaña y reanuda al volver
     let wasPlaying = false;
