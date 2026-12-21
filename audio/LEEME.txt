@@ -1,11 +1,3 @@
 MÚSICA DE LA INVITACIÓN
 
-Por defecto la página genera sola una melodía infantil con sonidos de pajaritos
-(no necesita ningún archivo y no tiene derechos de autor).
-
-Si prefieres una canción de la selva infantil que tú elijas:
-1. Descarga el archivo en MP3 (usa música libre de derechos o con licencia que lo permita).
-2. Guárdalo en esta carpeta con el nombre: musica-selva.mp3
-3. Súbelo a GitHub junto con el resto. La página lo usará automáticamente.
-
-Consejo: que pese menos de 5 MB para que cargue rápido en el celular.
+El archivo musica-selva.mp3 es la canción elegida para la invitación. La web intenta reproducirla automáticamente; algunos navegadores bloquean el autoplay y en ese caso el invitado puede tocar el botón de música. La canción se reproduce en bucle.
