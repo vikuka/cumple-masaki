@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El primer añito de Masaki 🦁</title>
+  <meta name="description" content="Estás invitado al primer cumpleaños de Masaki. Domingo 27 de diciembre, 11:30 am.">
+  <meta property="og:title" content="El primer añito de Masaki 🦁">
+  <meta property="og:description" content="Domingo 27 de diciembre · 11:30 am · MAM Bebé Mundo, Mall El Jardín">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#FFF6E5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ PORTADA ============ -->
+  <header class="hero">
+    <div class="floaters" aria-hidden="true">
+      <span class="fl fl-1">🦁</span>
+      <span class="fl fl-2">🐘</span>
+      <span class="fl fl-3">🦒</span>
+      <span class="fl fl-4">🐒</span>
+      <span class="fl fl-5">🐄</span>
+      <span class="fl fl-6">🐷</span>
+      <span class="fl fl-7">🐑</span>
+      <span class="fl fl-8">🐔</span>
+    </div>
+
+    <p class="eyebrow">¡Estás invitado!</p>
+
+    <div class="photo-wrap">
+      <div class="badge-one" aria-label="1 año">1</div>
+      <img id="foto-principal" class="photo" src="images/foto-principal.jpg" alt="Foto de Masaki">
+    </div>
+
+    <h1>El primer añito de <span class="name">Masaki</span></h1>
+    <p class="fullname">Masaki Ian Takeuchi Amaguaña</p>
+    <p class="tagline">Ven a celebrar con nosotros una tarde con los animalitos de la selva y de la granja, risas y mucho cariño</p>
+
+    <a href="#countdown" class="scroll-hint" aria-label="Ir al contenido">↓</a>
+
+    <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,64 C240,120 480,0 720,48 C960,96 1200,24 1440,72 L1440,120 L0,120 Z"></path>
+    </svg>
+  </header>
+
+  <main>
+
+    <!-- ============ CONTADOR ============ -->
+    <section id="countdown" class="section reveal">
+      <h2>Falta poco para la fiesta</h2>
+      <div class="countdown" id="countdown-box" role="timer" aria-live="off">
+        <div class="cd-item"><span class="cd-num" id="cd-days">00</span><span class="cd-label">días</span></div>
+        <div class="cd-item"><span class="cd-num" id="cd-hours">00</span><span class="cd-label">horas</span></div>
+        <div class="cd-item"><span class="cd-num" id="cd-mins">00</span><span class="cd-label">min</span></div>
+        <div class="cd-item"><span class="cd-num" id="cd-secs">00</span><span class="cd-label">seg</span></div>
+      </div>
+      <p class="cd-message" id="cd-message"></p>
+    </section>
+
+    <!-- ============ DETALLES ============ -->
+    <section class="section reveal" id="detalles">
+      <h2>Los detalles</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon">📅</div>
+          <h3>Fecha</h3>
+          <p><strong>Domingo 27 de diciembre</strong></p>
+        </article>
+        <article class="card">
+          <div class="card-icon">⏰</div>
+          <h3>Hora</h3>
+          <p><strong>11:30 a. m.</strong></p>
+        </article>
+        <article class="card card-wide">
+          <div class="card-icon">📍</div>
+          <h3>Lugar</h3>
+          <p><strong>MAM Bebé Mundo</strong><br>Mall El Jardín, Quito</p>
+          <div class="btn-row">
+            <a id="btn-mapa" class="btn btn-primary" href="#" target="_blank" rel="noopener">Cómo llegar</a>
+            <button id="btn-calendario" class="btn btn-ghost" type="button">Agregar al calendario</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ A TENER EN CUENTA ============ -->
+    <section class="section reveal" id="importante">
+      <h2>Para pasarla genial</h2>
+      <div class="cards">
+        <article class="card tip tip-sun">
+          <div class="card-icon">☀️</div>
+          <h3>Ropa de verano</h3>
+          <p>En el lugar hace bastante calor. Te pedimos venir con ropa <strong>cómoda y fresca</strong>, ¡de verano!</p>
+        </article>
+
+        <article class="card tip tip-leaf">
+          <div class="card-icon">🧦</div>
+          <h3>Zona sin zapatos</h3>
+          <p>Los bebés tendrán un espacio para <strong>gatear sin problema</strong>. Al ingresar al espacio de la fiesta, te pedimos retirar los zapatos. Habrá un lugar para dejarlos.</p>
+          <div class="shoe-rack" aria-hidden="true">
+            <span>👟</span><span>👡</span><span>👟</span><span>🩴</span><span>👟</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ GALERÍA ============ -->
+    <section class="section reveal" id="galeria">
+      <h2>Nuestro pequeño explorador</h2>
+      <p class="section-sub">Un añito de aventuras, sonrisas y mucho amor</p>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- ============ REGALOS ============ -->
+    <section class="section reveal" id="regalos">
+      <h2>Si deseas obsequiar algo</h2>
+      <p class="section-sub">Tu presencia es el mejor regalo. Si quieres tener un detalle, puede ser <strong>transferencia bancaria</strong> o <strong>regalo físico</strong>.</p>
+
+      <div class="cards">
+        <article class="card gift">
+          <div class="card-icon">🧷</div>
+          <h3>Pañales</h3>
+          <p>Marca <strong>Nappis</strong><br>Talla <strong>XG</strong> (12 kg)</p>
+        </article>
+        <article class="card gift">
+          <div class="card-icon">👕</div>
+          <h3>Ropita</h3>
+          <p>Talla <strong>2 a 3 años</strong> en adelante</p>
+        </article>
+        <article class="card gift">
+          <div class="card-icon">🧸</div>
+          <h3>Juguetes o libros</h3>
+          <p>Cualquiera que <strong>no sea fácil de meter en la boca</strong></p>
+        </article>
+      </div>
+
+      <div class="transfer card">
+        <div class="card-icon">💛</div>
+        <h3>Transferencia bancaria</h3>
+        <dl id="bank-data" class="bank-data"></dl>
+        <button id="btn-copiar" class="btn btn-ghost" type="button">Copiar número de cuenta</button>
+        <p class="copy-feedback" id="copy-feedback" role="status"></p>
+      </div>
+    </section>
+
+    <!-- ============ CONFIRMACIÓN ============ -->
+    <section class="section reveal" id="confirmar">
+      <h2>¿Nos acompañas?</h2>
+      <p class="section-sub">Confirma tu asistencia y te respondemos por WhatsApp</p>
+
+      <form id="rsvp-form" class="card form" novalidate>
+        <label for="rsvp-nombre">Tu nombre</label>
+        <input id="rsvp-nombre" name="nombre" type="text" placeholder="Nombre y apellido" autocomplete="name" required>
+
+        <fieldset>
+          <legend>¿Asistirás?</legend>
+          <label class="radio"><input type="radio" name="asistencia" value="si" checked> <span>¡Sí, ahí estaremos! 🎉</span></label>
+          <label class="radio"><input type="radio" name="asistencia" value="no"> <span>No podré asistir 💌</span></label>
+        </fieldset>
+
+        <div id="rsvp-personas-box" class="guests">
+          <div>
+            <label for="rsvp-adultos">Adultos</label>
+            <select id="rsvp-adultos" name="adultos">
+              <option>1</option><option selected>2</option><option>3</option>
+              <option>4</option><option>5</option><option>6</option>
+              <option>7</option><option>8</option>
+            </select>
+          </div>
+          <div>
+            <label for="rsvp-ninos">Bebés o niños</label>
+            <select id="rsvp-ninos" name="ninos">
+              <option>0</option><option selected>1</option><option>2</option>
+              <option>3</option><option>4</option><option>5</option>
+              <option>6</option><option>7</option><option>8</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="rsvp-mensaje">Mensaje para Masaki (opcional)</label>
+        <textarea id="rsvp-mensaje" name="mensaje" rows="3" placeholder="Escribe unas palabras cariñosas…"></textarea>
+
+        <p class="form-error" id="rsvp-error" role="alert"></p>
+        <button type="submit" class="btn btn-whatsapp">Confirmar por WhatsApp</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-animals" aria-hidden="true">🦁 🐘 🦒 🐄 🐷 🐑</div>
+    <p>Con mucho cariño, la familia Takeuchi Amaguaña</p>
+    <p class="footer-small">¡Te esperamos!</p>
+  </footer>
+
+  <!-- Visor de fotos -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" id="lb-close" aria-label="Cerrar">×</button>
+    <button class="lb-nav lb-prev" id="lb-prev" aria-label="Anterior">‹</button>
+    <img id="lb-img" alt="">
+    <button class="lb-nav lb-next" id="lb-next" aria-label="Siguiente">›</button>
+  </div>
+
+  <!-- Música -->
+  <div class="music-hint" id="music-hint">Toca para activar la música de la selva 🎶</div>
+  <button class="music-btn attention" id="btn-musica" type="button" aria-pressed="false" aria-label="Activar música">🎵</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
