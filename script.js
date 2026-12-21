@@ -7,7 +7,7 @@ const CONFIG = {
 
   // Fecha y hora de la fiesta (hora de Ecuador, UTC-5)
   fechaISO: '2026-12-27T11:30:00-05:00',
-  duracionHoras: 3, // solo para el recordatorio de calendario
+  duracionHoras: 5, // solo para el recordatorio de calendario
 
   // Música: si existe este archivo se usa; si no, suena una melodía de selva
   // generada por el navegador (sin derechos de autor).
